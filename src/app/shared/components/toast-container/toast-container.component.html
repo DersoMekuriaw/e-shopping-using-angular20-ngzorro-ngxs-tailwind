@@ -1,0 +1,10 @@
+<div class="fixed top-4 right-4 z-[9999] space-y-3">
+      @for (toast of toastMessages(); track toast.message) {
+        <app-toast
+          [type]="toast.type"
+          [title]="toast.type === 'success' ? 'Success' : 'Error'"
+          [message]="toast.message"
+          (onClose)="removeToast(toast)"
+        ></app-toast>
+      }
+    </div>

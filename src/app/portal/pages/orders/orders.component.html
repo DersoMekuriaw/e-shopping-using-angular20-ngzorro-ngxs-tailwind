@@ -1,0 +1,209 @@
+<div class="min-h-screen bg-gray-50">
+      <!-- Header -->
+      <div class="bg-white border-b">
+        <div class="container mx-auto px-4 py-8">
+          <div class="flex items-center justify-between">
+            <div>
+              <h1 class="text-3xl md:text-4xl font-bold text-gray-900 mb-2">My Orders</h1>
+              <p class="text-gray-600">Track and manage your orders</p>
+            </div>
+            <button
+              nz-button
+              nzType="primary"
+              routerLink="/portal/products"
+            >
+              <span nz-icon nzType="plus" nzTheme="outline" class="mr-2"></span>
+              Continue Shopping
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="container mx-auto px-4 py-8">
+        <!-- Filters -->
+        <div class="bg-white rounded-2xl shadow-lg p-6 mb-6">
+          <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+            <!-- Search -->
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-2">Search Orders</label>
+              <input
+                type="text"
+                placeholder="Search by order ID..."
+                class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent"
+                [(ngModel)]="searchQuery"
+                (input)="onSearch()"
+              />
+            </div>
+
+            <!-- Status Filter -->
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-2">Status</label>
+              <nz-select
+                [(ngModel)]="statusFilter"
+                (ngModelChange)="loadOrders()"
+                class="w-full"
+                nzPlaceHolder="All Statuses"
+              >
+                <nz-option [nzValue]="null" nzLabel="All Statuses"></nz-option>
+                @for (status of statusOptions; track status.value) {
+                  <nz-option [nzValue]="status.value" [nzLabel]="status.label"></nz-option>
+                }
+              </nz-select>
+            </div>
+
+            <!-- Date Range -->
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-2">From Date</label>
+              <input
+                type="date"
+                [(ngModel)]="fromDate"
+                (ngModelChange)="loadOrders()"
+                class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent"
+              />
+            </div>
+
+            <!-- Clear Filters -->
+            <div class="flex items-end">
+              <button
+                nz-button
+                nzType="default"
+                nzBlock
+                (click)="clearFilters()"
+                class="border-gray-300 text-gray-700 hover:border-gray-400"
+              >
+                Clear Filters
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Orders Table -->
+        <div class="bg-white rounded-2xl shadow-lg overflow-hidden">
+          @if (isLoading) {
+            <div class="py-12 text-center">
+              <nz-spin nzSize="large"></nz-spin>
+              <p class="mt-4 text-gray-600">Loading orders...</p>
+            </div>
+          } @else if (orders.length > 0) {
+            <nz-table #ordersTable [nzData]="orders" [nzFrontPagination]="false" [nzShowPagination]="false">
+              <thead>
+                <tr>
+                  <th>Order ID</th>
+                  <th>Date</th>
+                  <th>Items</th>
+                  <th>Total</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (order of ordersTable.data; track order.id) {
+                  <tr class="hover:bg-gray-50">
+                    <td>
+                      <div class="font-medium text-primary-600">#{{ order.orderNumber }}</div>
+                      <div class="text-sm text-gray-500">{{ order.id.slice(0, 8) }}</div>
+                    </td>
+                    <td>
+                      <div>{{ order.createdAt | date:'MMM dd, yyyy' }}</div>
+                      <div class="text-sm text-gray-500">{{ order.createdAt | date:'hh:mm a' }}</div>
+                    </td>
+                    <td>
+                      <div class="flex items-center">
+                        <div class="flex -space-x-2">
+                          @for (item of order.items.slice(0, 3); track item.productId; let i = $index) {
+                            <img
+                              [src]="item.productImage"
+                              [alt]="item.productName"
+                              class="w-8 h-8 rounded-full border-2 border-white object-cover"
+                            />
+                          }
+                          @if (order.items.length > 3) {
+                            <div class="w-8 h-8 rounded-full bg-gray-100 border-2 border-white flex items-center justify-center text-xs font-medium">
+                              +{{ order.items.length - 3 }}
+                            </div>
+                          }
+                        </div>
+                        <span class="ml-3 text-gray-600">{{ order.items.length }} items</span>
+                      </div>
+                    </td>
+                    <td>
+                      <div class="font-bold text-gray-900">{{ order.total | currency:'USD':'symbol':'1.2-2' }}</div>
+                    </td>
+                    <td>
+                      <nz-badge
+                        [nzStatus]="getStatusBadgeType(order.status)"
+                        [nzText]="getStatusLabel(order.status)"
+                      ></nz-badge>
+                      @if (order.trackingNumber) {
+                        <div class="text-xs text-gray-500 mt-1">
+                          Track: {{ order.trackingNumber }}
+                        </div>
+                      }
+                    </td>
+                    <td>
+                      <div class="flex items-center space-x-2">
+                        <button
+                          nz-button
+                          nzType="link"
+                          nzSize="small"
+                          [routerLink]="['/portal/orders', order.id]"
+                        >
+                          View Details
+                        </button>
+                        @if (canCancel(order)) {
+                          <button
+                            nz-button
+                            nzType="link"
+                            nzSize="small"
+                            nzDanger
+                            (click)="cancelOrder(order.id)"
+                          >
+                            Cancel
+                          </button>
+                        }
+                        @if (canReorder(order)) {
+                          <button
+                            nz-button
+                            nzType="link"
+                            nzSize="small"
+                            (click)="reorder(order.id)"
+                          >
+                            Reorder
+                          </button>
+                        }
+                      </div>
+                    </td>
+                  </tr>
+                }
+              </tbody>
+            </nz-table>
+
+            <!-- Pagination -->
+            <div class="border-t p-6">
+              <app-pagination
+                [currentPage]="currentPage"
+                [totalItems]="totalItems"
+                [pageSize]="pageSize"
+                (pageChange)="onPageChange($event)"
+                (pageSizeChange)="onPageSizeChange($event)"
+              ></app-pagination>
+            </div>
+          } @else {
+            <div class="py-16 text-center">
+              <div class="w-24 h-24 mx-auto mb-6 bg-gray-100 rounded-full flex items-center justify-center">
+                <span nz-icon nzType="inbox" nzTheme="outline" class="text-4xl text-gray-400"></span>
+              </div>
+              <h3 class="text-xl font-semibold text-gray-900 mb-2">No orders found</h3>
+              <p class="text-gray-600 mb-6">You haven't placed any orders yet.</p>
+              <a 
+                routerLink="/portal/products" 
+                nz-button 
+                nzType="primary"
+              >
+                Start Shopping
+              </a>
+            </div>
+          }
+        </div>
+      </div>
+    </div>

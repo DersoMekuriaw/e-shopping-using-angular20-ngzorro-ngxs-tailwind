@@ -1,1 +1,6 @@
 /* You can add global styles to this file, and also import other style files */
+@import "tailwindcss";
+
+/* Import ng-zorro styles after Tailwind to ensure component styles
+	take precedence and avoid Tailwind preflight conflicts */
+@import "ng-zorro-antd/ng-zorro-antd.min.css";

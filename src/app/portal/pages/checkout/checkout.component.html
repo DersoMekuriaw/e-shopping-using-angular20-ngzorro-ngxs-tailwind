@@ -1,0 +1,431 @@
+<div class="min-h-screen bg-gray-50">
+      <!-- Header -->
+      <div class="bg-white border-b">
+        <div class="container mx-auto px-4 py-6">
+          <a routerLink="/portal" class="inline-flex items-center text-xl font-bold text-primary-600 mb-4">
+            <span nz-icon nzType="shop" nzTheme="outline" class="mr-2"></span>
+            E-Shop
+          </a>
+          <h1 class="text-2xl md:text-3xl font-bold text-gray-900">Checkout</h1>
+        </div>
+      </div>
+
+      <div class="container mx-auto px-4 py-8">
+        <!-- Steps -->
+        <nz-steps [nzCurrent]="currentStep" class="mb-8">
+          <nz-step nzTitle="Shipping" nzDescription="Delivery address"></nz-step>
+          <nz-step nzTitle="Payment" nzDescription="Payment method"></nz-step>
+          <nz-step nzTitle="Review" nzDescription="Order review"></nz-step>
+        </nz-steps>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+          <!-- Checkout Form -->
+          <div class="lg:col-span-2">
+            <form [formGroup]="checkoutForm" (ngSubmit)="placeOrder()">
+              <!-- Step 1: Shipping -->
+              @if (currentStep === 0) {
+                <div class="bg-white rounded-2xl shadow-lg p-6 mb-6">
+                  <h2 class="text-xl font-semibold text-gray-900 mb-6">Shipping Address</h2>
+                  
+                  <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <!-- First Name -->
+                    <nz-form-item>
+                      <nz-form-label [nzRequired]="true">First Name</nz-form-label>
+                      <nz-form-control [nzErrorTip]="firstNameError">
+                        <input nz-input formControlName="firstName" placeholder="John" />
+                      </nz-form-control>
+                      <ng-template #firstNameError>
+                        @if (checkoutForm.get('firstName')?.hasError('required')) {
+                          First name is required
+                        }
+                      </ng-template>
+                    </nz-form-item>
+
+                    <!-- Last Name -->
+                    <nz-form-item>
+                      <nz-form-label [nzRequired]="true">Last Name</nz-form-label>
+                      <nz-form-control [nzErrorTip]="lastNameError">
+                        <input nz-input formControlName="lastName" placeholder="Doe" />
+                      </nz-form-control>
+                      <ng-template #lastNameError>
+                        @if (checkoutForm.get('lastName')?.hasError('required')) {
+                          Last name is required
+                        }
+                      </ng-template>
+                    </nz-form-item>
+
+                    <!-- Email -->
+                    <nz-form-item>
+                      <nz-form-label [nzRequired]="true">Email Address</nz-form-label>
+                      <nz-form-control [nzErrorTip]="emailError">
+                        <input nz-input formControlName="email" type="email" placeholder="john@example.com" />
+                      </nz-form-control>
+                      <ng-template #emailError>
+                        @if (checkoutForm.get('email')?.hasError('required')) {
+                          Email is required
+                        }
+                        @if (checkoutForm.get('email')?.hasError('email')) {
+                          Please enter a valid email
+                        }
+                      </ng-template>
+                    </nz-form-item>
+
+                    <!-- Phone -->
+                    <nz-form-item>
+                      <nz-form-label [nzRequired]="true">Phone Number</nz-form-label>
+                      <nz-form-control [nzErrorTip]="phoneError">
+                        <input nz-input formControlName="phone" placeholder="(123) 456-7890" />
+                      </nz-form-control>
+                      <ng-template #phoneError>
+                        @if (checkoutForm.get('phone')?.hasError('required')) {
+                          Phone number is required
+                        }
+                      </ng-template>
+                    </nz-form-item>
+
+                    <!-- Address -->
+                    <nz-form-item class="md:col-span-2">
+                      <nz-form-label [nzRequired]="true">Street Address</nz-form-label>
+                      <nz-form-control [nzErrorTip]="addressError">
+                        <input nz-input formControlName="address" placeholder="123 Main Street" />
+                      </nz-form-control>
+                      <ng-template #addressError>
+                        @if (checkoutForm.get('address')?.hasError('required')) {
+                          Address is required
+                        }
+                      </ng-template>
+                    </nz-form-item>
+
+                    <!-- City -->
+                    <nz-form-item>
+                      <nz-form-label [nzRequired]="true">City</nz-form-label>
+                      <nz-form-control [nzErrorTip]="cityError">
+                        <input nz-input formControlName="city" placeholder="New York" />
+                      </nz-form-control>
+                      <ng-template #cityError>
+                        @if (checkoutForm.get('city')?.hasError('required')) {
+                          City is required
+                        }
+                      </ng-template>
+                    </nz-form-item>
+
+                    <!-- State -->
+                    <nz-form-item>
+                      <nz-form-label [nzRequired]="true">State</nz-form-label>
+                      <nz-form-control [nzErrorTip]="stateError">
+                        <input nz-input formControlName="state" placeholder="NY" />
+                      </nz-form-control>
+                      <ng-template #stateError>
+                        @if (checkoutForm.get('state')?.hasError('required')) {
+                          State is required
+                        }
+                      </ng-template>
+                    </nz-form-item>
+
+                    <!-- Zip Code -->
+                    <nz-form-item>
+                      <nz-form-label [nzRequired]="true">Zip Code</nz-form-label>
+                      <nz-form-control [nzErrorTip]="zipCodeError">
+                        <input nz-input formControlName="zipCode" placeholder="10001" />
+                      </nz-form-control>
+                      <ng-template #zipCodeError>
+                        @if (checkoutForm.get('zipCode')?.hasError('required')) {
+                          Zip code is required
+                        }
+                      </ng-template>
+                    </nz-form-item>
+
+                    <!-- Country -->
+                    <nz-form-item>
+                      <nz-form-label [nzRequired]="true">Country</nz-form-label>
+                      <nz-form-control>
+                        <nz-select formControlName="country">
+                          <nz-option nzValue="US" nzLabel="United States"></nz-option>
+                          <nz-option nzValue="CA" nzLabel="Canada"></nz-option>
+                          <nz-option nzValue="UK" nzLabel="United Kingdom"></nz-option>
+                        </nz-select>
+                      </nz-form-control>
+                    </nz-form-item>
+                  </div>
+
+                  <!-- Save Address -->
+                  <div class="mt-6">
+                    <label nz-checkbox formControlName="saveAddress">
+                      Save this address for future orders
+                    </label>
+                  </div>
+                </div>
+              }
+
+              <!-- Step 2: Payment -->
+              @if (currentStep === 1) {
+                <div class="bg-white rounded-2xl shadow-lg p-6 mb-6">
+                  <h2 class="text-xl font-semibold text-gray-900 mb-6">Payment Method</h2>
+                  
+                  <!-- Payment Methods -->
+                  <nz-radio-group formControlName="paymentMethod" class="w-full">
+                    <div class="space-y-4">
+                      <!-- Credit Card -->
+                      <label nz-radio nzValue="CREDIT_CARD" class="w-full">
+                        <div class="flex items-center justify-between p-4 border rounded-lg hover:border-primary-500">
+                          <div class="flex items-center">
+                            <span nz-icon nzType="credit-card" nzTheme="outline" class="text-2xl text-gray-600 mr-4"></span>
+                            <div>
+                              <p class="font-medium">Credit/Debit Card</p>
+                              <p class="text-sm text-gray-500">Pay with Visa, Mastercard, or American Express</p>
+                            </div>
+                          </div>
+                        </div>
+                      </label>
+
+                      <!-- PayPal -->
+                      <label nz-radio nzValue="PAYPAL" class="w-full">
+                        <div class="flex items-center justify-between p-4 border rounded-lg hover:border-primary-500">
+                          <div class="flex items-center">
+                            <span nz-icon nzType="pay-circle" nzTheme="outline" class="text-2xl text-blue-600 mr-4"></span>
+                            <div>
+                              <p class="font-medium">PayPal</p>
+                              <p class="text-sm text-gray-500">Fast and secure payment with PayPal</p>
+                            </div>
+                          </div>
+                        </div>
+                      </label>
+
+                      <!-- Apple Pay -->
+                      <label nz-radio nzValue="APPLE_PAY" class="w-full">
+                        <div class="flex items-center justify-between p-4 border rounded-lg hover:border-primary-500">
+                          <div class="flex items-center">
+                            <span nz-icon nzType="apple" nzTheme="filled" class="text-2xl text-gray-900 mr-4"></span>
+                            <div>
+                              <p class="font-medium">Apple Pay</p>
+                              <p class="text-sm text-gray-500">Pay with Apple Pay</p>
+                            </div>
+                          </div>
+                        </div>
+                      </label>
+                    </div>
+                  </nz-radio-group>
+
+                  <!-- Credit Card Form -->
+                  @if (checkoutForm.get('paymentMethod')?.value === 'CREDIT_CARD') {
+                    <div class="mt-6 p-4 border rounded-lg bg-gray-50">
+                      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <!-- Card Number -->
+                        <nz-form-item>
+                          <nz-form-label [nzRequired]="true">Card Number</nz-form-label>
+                          <nz-form-control>
+                            <input nz-input placeholder="1234 5678 9012 3456" />
+                          </nz-form-control>
+                        </nz-form-item>
+
+                        <!-- Expiry Date -->
+                        <nz-form-item>
+                          <nz-form-label [nzRequired]="true">Expiry Date</nz-form-label>
+                          <nz-form-control>
+                            <input nz-input placeholder="MM/YY" />
+                          </nz-form-control>
+                        </nz-form-item>
+
+                        <!-- CVV -->
+                        <nz-form-item>
+                          <nz-form-label [nzRequired]="true">CVV</nz-form-label>
+                          <nz-form-control>
+                            <input nz-input placeholder="123" type="password" />
+                          </nz-form-control>
+                        </nz-form-item>
+
+                        <!-- Name on Card -->
+                        <nz-form-item>
+                          <nz-form-label [nzRequired]="true">Name on Card</nz-form-label>
+                          <nz-form-control>
+                            <input nz-input placeholder="John Doe" />
+                          </nz-form-control>
+                        </nz-form-item>
+                      </div>
+                    </div>
+                  }
+                </div>
+              }
+
+              <!-- Step 3: Review -->
+              @if (currentStep === 2) {
+                <div class="bg-white rounded-2xl shadow-lg p-6 mb-6">
+                  <h2 class="text-xl font-semibold text-gray-900 mb-6">Order Review</h2>
+                  
+                  <!-- Order Items -->
+                  <div class="mb-6">
+                    <h3 class="font-medium text-gray-900 mb-4">Order Items ({{ items().length }})</h3>
+                    <div class="space-y-4">
+                      @for (item of items(); track item.id) {
+                        <div class="flex items-center justify-between p-4 border rounded-lg">
+                          <div class="flex items-center">
+                            <img
+                              [src]="item.productImage || 'assets/images/placeholder.jpg'"
+                              [alt]="item.productName"
+                              class="w-16 h-16 object-cover rounded mr-4"
+                            />
+                            <div>
+                              <p class="font-medium">{{ item.productName }}</p>
+                              <p class="text-sm text-gray-500">Quantity: {{ item.quantity }}</p>
+                            </div>
+                          </div>
+                          <div class="text-right">
+                            <p class="font-medium">{{ (item.price * item.quantity) | currency:'USD':'symbol':'1.2-2' }}</p>
+                            <p class="text-sm text-gray-500">{{ item.price | currency:'USD':'symbol':'1.2-2' }} each</p>
+                          </div>
+                        </div>
+                      }
+                    </div>
+                  </div>
+
+                  <!-- Shipping Address -->
+                  <div class="mb-6">
+                    <h3 class="font-medium text-gray-900 mb-4">Shipping Address</h3>
+                    <div class="p-4 border rounded-lg bg-gray-50">
+                      <p>{{ checkoutForm.get('firstName')?.value }} {{ checkoutForm.get('lastName')?.value }}</p>
+                      <p>{{ checkoutForm.get('address')?.value }}</p>
+                      <p>
+                        {{ checkoutForm.get('city')?.value }}, 
+                        {{ checkoutForm.get('state')?.value }} 
+                        {{ checkoutForm.get('zipCode')?.value }}
+                      </p>
+                      <p>{{ checkoutForm.get('country')?.value }}</p>
+                      <p>{{ checkoutForm.get('email')?.value }}</p>
+                      <p>{{ checkoutForm.get('phone')?.value }}</p>
+                    </div>
+                  </div>
+
+                  <!-- Payment Method -->
+                  <div>
+                    <h3 class="font-medium text-gray-900 mb-4">Payment Method</h3>
+                    <div class="p-4 border rounded-lg bg-gray-50">
+                      <div class="flex items-center">
+                        <span 
+                          nz-icon 
+                          [nzType]="getPaymentMethodIcon()" 
+                          nzTheme="outline" 
+                          class="text-2xl text-gray-600 mr-3"
+                        ></span>
+                        <div>
+                          <p class="font-medium">{{ getPaymentMethodLabel() }}</p>
+                          <p class="text-sm text-gray-500">Payment will be processed securely</p>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              }
+
+              <!-- Navigation Buttons -->
+              <div class="flex justify-between">
+                @if (currentStep > 0) {
+                  <button
+                    nz-button
+                    nzType="default"
+                    (click)="previousStep()"
+                  >
+                    <span nz-icon nzType="left" nzTheme="outline" class="mr-2"></span>
+                    Back
+                  </button>
+                } @else {
+                  <a 
+                    routerLink="/portal/cart" 
+                    nz-button 
+                    nzType="default"
+                  >
+                    <span nz-icon nzType="left" nzTheme="outline" class="mr-2"></span>
+                    Back to Cart
+                  </a>
+                }
+
+                @if (currentStep < 2) {
+                  <button
+                    nz-button
+                    nzType="primary"
+                    (click)="nextStep()"
+                    [disabled]="!isStepValid(currentStep)"
+                  >
+                    Continue
+                    <span nz-icon nzType="right" nzTheme="outline" class="ml-2"></span>
+                  </button>
+                } @else {
+                  <button
+                    nz-button
+                    nzType="primary"
+                    nzSize="large"
+                    [disabled]="checkoutForm.invalid || isPlacingOrder"
+                    [nzLoading]="isPlacingOrder"
+                    class="bg-gradient-to-r from-primary-500 to-primary-600 hover:from-primary-600 hover:to-primary-700 px-8 py-6 text-lg font-semibold"
+                  >
+                    Place Order
+                  </button>
+                }
+              </div>
+            </form>
+          </div>
+
+          <!-- Order Summary -->
+          <div class="lg:col-span-1">
+            <div class="bg-white rounded-2xl shadow-lg p-6 sticky top-24">
+              <h2 class="text-xl font-semibold text-gray-900 mb-6">Order Summary</h2>
+              
+              <!-- Order Items Preview -->
+              <div class="space-y-4 mb-6">
+                @for (item of items(); track item.id) {
+                  <div class="flex items-center">
+                    <img
+                      [src]="item.productImage || 'assets/images/placeholder.jpg'"
+                      [alt]="item.productName"
+                      class="w-12 h-12 object-cover rounded mr-3"
+                    />
+                    <div class="flex-1">
+                      <p class="text-sm font-medium truncate">{{ item.productName }}</p>
+                      <p class="text-xs text-gray-500">Qty: {{ item.quantity }}</p>
+                    </div>
+                    <div class="text-right">
+                      <p class="text-sm font-medium">{{ (item.price * item.quantity) | currency:'USD':'symbol':'1.2-2' }}</p>
+                    </div>
+                  </div>
+                }
+              </div>
+
+              <!-- Summary Details -->
+              <div class="space-y-3 border-t pt-6">
+                <div class="flex justify-between">
+                  <span class="text-gray-600">Subtotal</span>
+                  <span class="font-medium">{{ total() | currency:'USD':'symbol':'1.2-2' }}</span>
+                </div>
+                <div class="flex justify-between">
+                  <span class="text-gray-600">Shipping</span>
+                  <span class="font-medium">
+                    {{ getShippingCost() | currency:'USD':'symbol':'1.2-2' }}
+                  </span>
+                </div>
+                <div class="flex justify-between">
+                  <span class="text-gray-600">Tax</span>
+                  <span class="font-medium">{{ getTax() | currency:'USD':'symbol':'1.2-2' }}</span>
+                </div>
+              </div>
+
+              <!-- Total -->
+              <div class="border-t pt-6 mb-6">
+                <div class="flex justify-between text-lg font-bold">
+                  <span>Total</span>
+                  <span class="text-primary-600 text-xl">
+                    {{ getGrandTotal() | currency:'USD':'symbol':'1.2-2' }}
+                  </span>
+                </div>
+              </div>
+
+              <!-- Security Badge -->
+              <div class="border-t pt-6">
+                <div class="flex items-center justify-center text-gray-600">
+                  <span nz-icon nzType="safety-certificate" nzTheme="filled" class="text-green-500 mr-2"></span>
+                  <span class="text-sm">Secure checkout • 256-bit SSL</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>

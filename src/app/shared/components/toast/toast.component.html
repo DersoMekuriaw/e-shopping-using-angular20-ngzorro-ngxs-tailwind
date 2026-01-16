@@ -1,0 +1,47 @@
+<div 
+      [class]="containerClasses"
+      role="alert"
+      [attr.aria-live]="type === 'error' ? 'assertive' : 'polite'"
+    >
+      <div class="flex items-center">
+        <!-- Icon -->
+        <div [class]="iconContainerClasses">
+          @switch (type) {
+            @case ('success') {
+              <span nz-icon nzType="check-circle" nzTheme="filled" class="text-white"></span>
+            }
+            @case ('error') {
+              <span nz-icon nzType="close-circle" nzTheme="filled" class="text-white"></span>
+            }
+            @case ('warning') {
+              <span nz-icon nzType="exclamation-circle" nzTheme="filled" class="text-white"></span>
+            }
+            @case ('info') {
+              <span nz-icon nzType="info-circle" nzTheme="filled" class="text-white"></span>
+            }
+          }
+        </div>
+        
+        <!-- Content -->
+        <div class="ml-3 flex-1">
+          <p class="text-sm font-medium" [class]="titleClasses">
+            {{ title }}
+          </p>
+          <p class="mt-1 text-sm" [class]="messageClasses">
+            {{ message }}
+          </p>
+        </div>
+        
+        <!-- Close Button -->
+        <button
+          type="button"
+          class="ml-4 flex-shrink-0 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2"
+          [class]="closeButtonClasses"
+          (click)="onClose.emit()"
+          aria-label="Close"
+        >
+          <span class="sr-only">Close</span>
+          <span nz-icon nzType="close" nzTheme="outline" class="h-5 w-5"></span>
+        </button>
+      </div>
+    </div>

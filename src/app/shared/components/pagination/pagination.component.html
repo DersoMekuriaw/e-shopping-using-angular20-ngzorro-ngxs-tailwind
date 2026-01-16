@@ -1,0 +1,33 @@
+<div class="flex flex-col sm:flex-row items-center justify-between gap-4 mt-8">
+      <!-- Page Size Selector -->
+      <div class="flex items-center space-x-2">
+        <span class="text-sm text-gray-600">Show</span>
+        <nz-select
+          [nzValue]="pageSize"
+          (ngModelChange)="onPageSizeChange($event)"
+          class="w-20"
+          nzSize="small"
+        >
+          @for (size of pageSizeOptions; track size) {
+            <nz-option [nzValue]="size" [nzLabel]="size.toString()"></nz-option>
+          }
+        </nz-select>
+        <span class="text-sm text-gray-600">items per page</span>
+      </div>
+
+      <!-- Pagination -->
+      <nz-pagination
+        [nzPageIndex]="currentPage"
+        [nzTotal]="totalItems"
+        [nzPageSize]="pageSize"
+        [nzShowTotal]="totalTemplate"
+        (nzPageIndexChange)="onPageChange($event)"
+        class="mx-auto sm:mx-0"
+      ></nz-pagination>
+
+      <ng-template #totalTemplate let-range="range" let-total>
+        <span class="text-sm text-gray-600">
+          {{ range[0] }}-{{ range[1] }} of {{ total }} items
+        </span>
+      </ng-template>
+    </div>

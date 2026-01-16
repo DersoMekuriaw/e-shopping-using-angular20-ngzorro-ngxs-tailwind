@@ -1,0 +1,205 @@
+<div class="space-y-6">
+      <!-- Header -->
+      <div class="flex items-center justify-between">
+        <div>
+          <h1 class="text-2xl font-bold text-gray-900">Dashboard</h1>
+          <p class="text-gray-600">Welcome back! Here's what's happening with your store today.</p>
+        </div>
+        <div class="flex items-center gap-3">
+          <button nz-button nzType="default">
+            <span nz-icon nzType="download" nzTheme="outline" class="mr-2"></span>
+            Export
+          </button>
+          <button nz-button nzType="primary">
+            <span nz-icon nzType="plus" nzTheme="outline" class="mr-2"></span>
+            Add Product
+          </button>
+        </div>
+      </div>
+
+      <!-- Stats Cards -->
+      <nz-row [nzGutter]="16">
+        <nz-col [nzSpan]="24" [nzXl]="6" [nzLg]="12" [nzMd]="12" [nzSm]="24">
+          <nz-card class="h-full">
+            <div class="flex items-center justify-between">
+              <div>
+                <p class="text-gray-500 text-sm mb-1">Total Revenue</p>
+                <nz-statistic
+                  [nzValue]="stats.totalRevenue"
+                  [nzValueStyle]="{ color: '#0ea5e9', fontSize: '24px' }"
+                  [nzPrefix]="'$'"
+                ></nz-statistic>
+                <div class="flex items-center mt-2">
+                  <span nz-icon nzType="arrow-up" nzTheme="filled" class="text-green-500 mr-1"></span>
+                  <span class="text-green-600 text-sm">{{ stats.revenueGrowth }}% growth</span>
+                </div>
+              </div>
+              <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center">
+                <span nz-icon nzType="dollar" nzTheme="filled" class="text-2xl text-blue-600"></span>
+              </div>
+            </div>
+          </nz-card>
+        </nz-col>
+
+        <nz-col [nzSpan]="24" [nzXl]="6" [nzLg]="12" [nzMd]="12" [nzSm]="24">
+          <nz-card class="h-full">
+            <div class="flex items-center justify-between">
+              <div>
+                <p class="text-gray-500 text-sm mb-1">Total Orders</p>
+                <nz-statistic
+                  [nzValue]="stats.totalOrders"
+                  [nzValueStyle]="{ color: '#10b981', fontSize: '24px' }"
+                ></nz-statistic>
+                <div class="flex items-center mt-2">
+                  <span nz-icon nzType="arrow-up" nzTheme="filled" class="text-green-500 mr-1"></span>
+                  <span class="text-green-600 text-sm">{{ stats.orderGrowth }}% growth</span>
+                </div>
+              </div>
+              <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center">
+                <span nz-icon nzType="shopping-cart" nzTheme="filled" class="text-2xl text-green-600"></span>
+              </div>
+            </div>
+          </nz-card>
+        </nz-col>
+
+        <nz-col [nzSpan]="24" [nzXl]="6" [nzLg]="12" [nzMd]="12" [nzSm]="24">
+          <nz-card class="h-full">
+            <div class="flex items-center justify-between">
+              <div>
+                <p class="text-gray-500 text-sm mb-1">Total Products</p>
+                <nz-statistic
+                  [nzValue]="stats.totalProducts"
+                  [nzValueStyle]="{ color: '#8b5cf6', fontSize: '24px' }"
+                ></nz-statistic>
+                <p class="text-gray-600 text-sm mt-2">Live products</p>
+              </div>
+              <div class="w-12 h-12 bg-purple-100 rounded-full flex items-center justify-center">
+                <span nz-icon nzType="package" nzTheme="filled" class="text-2xl text-purple-600"></span>
+              </div>
+            </div>
+          </nz-card>
+        </nz-col>
+
+        <nz-col [nzSpan]="24" [nzXl]="6" [nzLg]="12" [nzMd]="12" [nzSm]="24">
+          <nz-card class="h-full">
+            <div class="flex items-center justify-between">
+              <div>
+                <p class="text-gray-500 text-sm mb-1">Total Customers</p>
+                <nz-statistic
+                  [nzValue]="stats.totalCustomers"
+                  [nzValueStyle]="{ color: '#f59e0b', fontSize: '24px' }"
+                ></nz-statistic>
+                <p class="text-gray-600 text-sm mt-2">Active customers</p>
+              </div>
+              <div class="w-12 h-12 bg-amber-100 rounded-full flex items-center justify-center">
+                <span nz-icon nzType="team" nzTheme="filled" class="text-2xl text-amber-600"></span>
+              </div>
+            </div>
+          </nz-card>
+        </nz-col>
+      </nz-row>
+
+      <!-- Charts & Recent Orders -->
+      <nz-row [nzGutter]="16">
+        <!-- Revenue Chart -->
+        <nz-col [nzSpan]="24" [nzXl]="16" [nzLg]="16" [nzMd]="24">
+          <nz-card nzTitle="Revenue Overview">
+            <!-- Revenue chart will be implemented with chart library -->
+            <div class="h-64 flex items-center justify-center bg-gray-50 rounded-lg">
+              <div class="text-center">
+                <span nz-icon nzType="bar-chart" nzTheme="outline" class="text-4xl text-gray-400"></span>
+                <p class="text-gray-500 mt-2">Revenue chart will be displayed here</p>
+              </div>
+            </div>
+          </nz-card>
+        </nz-col>
+
+        <!-- Top Products -->
+        <nz-col [nzSpan]="24" [nzXl]="8" [nzLg]="8" [nzMd]="24">
+          <nz-card nzTitle="Top Products">
+            <nz-list [nzDataSource]="topProducts" nzBordered nzSize="small">
+              <nz-list-item *nzListItem="let product">
+                <div class="flex items-center justify-between w-full">
+                  <div class="flex items-center">
+                    <div class="w-10 h-10 bg-gray-100 rounded flex items-center justify-center mr-3">
+                      <span nz-icon nzType="shopping" nzTheme="outline" class="text-gray-600"></span>
+                    </div>
+                    <div>
+                      <p class="font-medium text-sm">{{ product.name }}</p>
+                      <p class="text-gray-500 text-xs">{{ product.category }}</p>
+                    </div>
+                  </div>
+                  <div class="text-right">
+                    <p class="font-medium text-sm">${{ product.revenue }}</p>
+                    <nz-progress 
+                      [nzPercent]="(product.sales / 1000) * 100" 
+                      [nzShowInfo]="false"
+                      nzSize="small"
+                    ></nz-progress>
+                  </div>
+                </div>
+              </nz-list-item>
+            </nz-list>
+          </nz-card>
+        </nz-col>
+      </nz-row>
+
+      <!-- Recent Orders Table -->
+      <nz-card nzTitle="Recent Orders">
+        <nz-table #ordersTable [nzData]="recentOrders" [nzPageSize]="5">
+          <thead>
+            <tr>
+              <th>Order ID</th>
+              <th>Customer</th>
+              <th>Date</th>
+              <th>Amount</th>
+              <th>Status</th>
+              <th>Payment</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (order of ordersTable.data; track order.id) {
+              <tr>
+                <td class="font-medium">#{{ order.id.slice(0, 8) }}</td>
+                <td>{{ order.customer }}</td>
+                <td>{{ order.date }}</td>
+                <td class="font-medium">${{ order.amount }}</td>
+                <td>
+                  <nz-badge
+                    [nzStatus]="getStatusBadgeType(order.status)"
+                    [nzText]="order.status | titlecase"
+                  ></nz-badge>
+                </td>
+                <td>{{ order.payment }}</td>
+                <td>
+                  <button nz-button nzType="link" nzSize="small">View</button>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </nz-table>
+      </nz-card>
+
+      <!-- Quick Actions -->
+      <nz-card nzTitle="Quick Actions">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+          <button nz-button nzType="default" class="h-24 flex flex-col items-center justify-center">
+            <span nz-icon nzType="plus" nzTheme="outline" class="text-2xl mb-2"></span>
+            <span>Add Product</span>
+          </button>
+          <button nz-button nzType="default" class="h-24 flex flex-col items-center justify-center">
+            <span nz-icon nzType="ordered-list" nzTheme="outline" class="text-2xl mb-2"></span>
+            <span>View Orders</span>
+          </button>
+          <button nz-button nzType="default" class="h-24 flex flex-col items-center justify-center">
+            <span nz-icon nzType="team" nzTheme="outline" class="text-2xl mb-2"></span>
+            <span>Manage Customers</span>
+          </button>
+          <button nz-button nzType="default" class="h-24 flex flex-col items-center justify-center">
+            <span nz-icon nzType="line-chart" nzTheme="outline" class="text-2xl mb-2"></span>
+            <span>View Analytics</span>
+          </button>
+        </div>
+      </nz-card>
+    </div>

@@ -1,0 +1,19 @@
+<nz-empty
+      [nzNotFoundImage]="image"
+      [nzNotFoundContent]="title"
+      [nzNotFoundFooter]="footerTemplate"
+    >
+      <ng-template #footerTemplate>
+        <p *ngIf="description" class="text-gray-500 mb-4">
+          {{ description }}
+        </p>
+        <button
+          *ngIf="showAction"
+          nz-button
+          nzType="primary"
+          (click)="onAction.emit()"
+        >
+          {{ actionText }}
+        </button>
+      </ng-template>
+    </nz-empty>
